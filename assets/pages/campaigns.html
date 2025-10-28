@@ -1,0 +1,62 @@
+<h1 class="page-title">Active Campaigns <span class="page-title-amount">({{campaigns.length}})</span></h1>
+<div class="page-text">
+    Show your
+    <i><a href="/?page=profile" class="">QR code</a></i> to participate.
+</div>
+<div class="page-content grid place-items-center">
+    <div class="p-2">{{#each campaigns}}</div>
+    <div class="m-7 max-w-lg mb-16 bg-white p-1 rounded-xl hover:scale-105 duration-500 transform transition">
+        <div class="p-3">
+            <h2 class="card-title text-m font-bold text-pink-600">{{name}}</h2>
+            <div class="pt-5" style="font-size: 36px;">
+                {{#each customerProgress}}<span>💰</span>{{/each}}
+                {{#each stampsNeeded}}<span>📦</span>{{/each}}
+            </div>
+            <p class="my-1 pb-1 font-bold">
+                {{#if totalStampsNeeded}}{{currentStampsAll.length}}/{{totalStampsNeeded}} total stamps{{/if}}
+            </p>
+            <p class="text-light h-auto p-3">{{description}}</p>
+            <hr/>
+            <hr class="mb-1" style="border-color: lightgray;"/>
+            <div class="text-left">
+                <h3 class="text-s uppercase font-bold">Rewards</h3>
+                <div class="mt-1 divide-y divide-slate-100">
+                    {{#each endReward}}
+                    <div class="mb-2">
+                        <div class="reward-title">
+                            {{#if itemDiscount}}
+                            <p class="w-max bg-gray-200 p-1 px-2 mr-2 -ml-1 rounded-full text-xs font-medium text-gray-900">
+                                {{itemDiscount}}
+                            </p>
+                            {{/if}}
+                            <p>{{name}}</p>
+                        </div>
+                        <p class="text-gray-600">{{description}}</p>
+                        <p class="text-points">
+                            {{#if customerPoints}}
+                            <b>+{{customerPoints}}</b> points!
+                            {{/if}}
+                        </p>
+                        <p class="text-warning">{{requirement}}</p>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            <div class="gjs-row campaign-dates">
+                <p>Starting {{start}}</p>
+                <p>{{#if end}} Ending {{end}} {{/if}}</p>
+            </div>
+        </div>
+    </div>
+    <div>{{/each}}</div>
+</div>
+<style>
+
+  .campaign-dates {
+    color: rgb(85, 85, 85);
+    margin: 20px 0 -10px -10px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+</style>
